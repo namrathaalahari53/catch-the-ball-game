@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catch the Ball Game</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #3a7bd5, #3a6073);
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    #gameArea {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      background: #1e293b;
+      overflow: hidden;
+      border-top: 4px solid #fff;
+      border-bottom: 4px solid #fff;
+    }
+
+    #basket {
+      position: absolute;
+      bottom: 20px;
+      width: 80px;
+      height: 20px;
+      background: orange;
+      border-radius: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #ball {
+      position: absolute;
+      top: 0;
+      width: 30px;
+      height: 30px;
+      background: red;
+      border-radius: 50%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #score {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🏀 Catch the Ball!</h1>
+  <div id="score">Score: 0</div>
+  <div id="gameArea">
+    <div id="basket"></div>
+    <div id="ball"></div>
+  </div>
+
+  <script>
+    const basket = document.getElementById("basket");
+    const ball = document.getElementById("ball");
+    const scoreDisplay = document.getElementById("score");
+    const gameArea = document.getElementById("gameArea");
+
+    let basketX = window.innerWidth / 2 - 40;
+    let ballX = Math.random() * (window.innerWidth - 30);
+    let ballY = 0;
+    let score = 0;
+    let speed = 3;
+
+    // Move basket with arrow keys
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" && basketX > 0) basketX -= 30;
+      if (e.key === "ArrowRight" && basketX < window.innerWidth - 80)
+        basketX += 30;
+      basket.style.left = basketX + "px";
+    });
+
+    function dropBall() {
+      ballY += speed;
+      ball.style.top = ballY + "px";
+      ball.style.left = ballX + "px";
+
+      // If ball hits bottom
+      if (ballY >= 480) {
+        if (ballX > basketX - 10 && ballX < basketX + 80) {
+          score++;
+          speed += 0.5;
+          scoreDisplay.textContent = "Score: " + score;
+        }
+        resetBall();
+      }
+
+      requestAnimationFrame(dropBall);
+    }
+
+    function resetBall() {
+      ballY = 0;
+      ballX = Math.random() * (window.innerWidth - 30);
+    }
+
+    dropBall();
+  </script>
+</body>
+</html>
